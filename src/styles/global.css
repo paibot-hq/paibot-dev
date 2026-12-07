@@ -978,6 +978,11 @@ th { background: var(--soft); font-weight: 700; }
 @media (max-width: 1050px) {
   .topic-strip { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .content-columns { grid-template-columns: minmax(0,1fr) 240px; gap: 32px; }
+  .reader-layout { grid-template-columns: minmax(0,1fr) 220px; gap: 40px; }
+}
+/* 記事ページの2列(上の「記事ページ」)は、前半の狭い画面の1列を上書きしてしまうので、ここでもう一度1列にする */
+@media (max-width: 800px) {
+  .reader-layout { grid-template-columns: minmax(0,1fr); gap: 0; }
 }
 @media (max-width: 860px) {
   .content-columns { grid-template-columns: 1fr; }
