@@ -3,7 +3,7 @@ title: "May another agent call agy? We stopped when it seemed banned, and went b
 description: "We called Antigravity's CLI (agy) from Claude Code and scripts to write problems and make images. In November we learned the personal-plan terms might forbid it and stopped everything. In December section 6 was rewritten and calling it as a subagent became explicitly allowed. What is allowed, what is still banned, and where we drew our line."
 category: "ai"
 tags: ["Antigravity","agy","Claude Code","Terms","AI agents"]
-minutes: 8
+minutes: 12
 type: "Decision record"
 level: "For people calling an AI CLI from another agent or a script"
 takeaway: "Antigravity's current terms explicitly allow running the unmodified agy headless (agy -p), calling it as a tool or subagent from another harness, and wrapping it in another interface over ACP. What stays banned: using agy as a raw model proxy, using its credentials in other tools, and sharing entitlements between people."
@@ -64,18 +64,84 @@ Codex already did the blind review, so the one thing to watch was that the write
 
 ## December: the terms changed
 
-On November 28 a developer posted that his Google account was disabled while he used Antigravity, and the post spread. Google said the next day that the suspension was not caused by his Antigravity or Gemini use. Even so, a few days later section 6 was rewritten. InfoWorld (December 2) compared it with the terms as of November 28.
+On November 28 a developer posted that his Google account was disabled while he used Antigravity, and the post spread. Google said the next day that the suspension was not caused by his Antigravity or Gemini use. Even so, a few days later section 6 was rewritten. InfoWorld (December 2) compared it with the terms as of November 28. The terms page itself shows no revision date.
 
-The current section 6 has three bans and a list of allowed uses:
+Our use, giving `agy -p` one job and taking the result, is what the new section 6 calls "calling it as a subagent from another harness" and "using the CLI headless". Below we look more closely, based on the terms as we read them on December 8.
 
-- **Banned:** using entitlements or credentials (such as OAuth tokens) issued by Antigravity directly in third-party software or tools outside the official runtime.
-- **Banned:** modifying or bypassing the Antigravity runtime, or repurposing the harness as a raw model proxy behind an external agent loop or inference backend.
-- **Banned:** sharing, pooling or reselling individual entitlements across people.
-- **Allowed:** running the unmodified harness through its supported interfaces. The examples: wrapping it in a third-party interface over ACP (Agent Client Protocol), **calling it as a tool or subagent from another harness**, using the CLI headless, and extending it with custom agents, MCP servers, skills, hooks and so on.
+## Reading section 6 closely
 
-On a violation: "suspension of your Antigravity access with an appeal path for re-enablement. This will have no impact on your broader Google account."
+The document is the "Google Antigravity Additional Terms of Service", sections 1 to 9. The usage limits are in section 6, which has four parts.
 
-Our use, giving `agy -p` one job and taking the result, is "calling it as a subagent from another harness" and "using the CLI headless".
+**1. The general rule:** do not abuse, harm, interfere with or disrupt the service.
+
+**2. Three bans**
+
+- **(a) Taking credentials out:** using entitlements or credentials issued by Antigravity (such as OAuth tokens) directly in third-party software, tools or services outside the official runtime. For example, reading the token from agy's sign-in and configuring it in another agent's tool to use models on Antigravity's allowance.
+- **(b) Modifying and proxying:** modifying or bypassing the Antigravity runtime, or repurposing the harness as a "raw model proxy" for an external agent loop or inference backend.
+- **(c) Sharing entitlements:** sharing, pooling or reselling individual entitlements across multiple people.
+
+**3. What is allowed:** running the unmodified harness through its supported interfaces. The examples:
+
+- wrapping it in a third-party interface (for example over the Agent Client Protocol, ACP)
+- calling it as a tool or subagent from another harness
+- using the Antigravity CLI headless
+- extending it with the supported mechanisms: custom agents, MCP servers, skills, rules, hooks, plugins
+
+**4. On a violation:** your Antigravity access may be suspended, with "an appeal path for re-enablement", and it "will have no impact on your broader Google account". Only Antigravity stops; the word termination does not appear.
+
+The key reading: **what is allowed is using agy, the product, as it is; what is banned is taking agy's insides (the model, the entitlement) out and using them some other way.** Whether a person or another agent does the calling is not the question. The question is whether agy is still running as agy.
+
+## What changed from the old terms
+
+We could not check the old text ourselves (the archived copy would not load), so this part relies on the news coverage.
+
+| | Old section 6 (as of Nov 28) | New section 6 |
+| --- | --- | --- |
+| What a violation stops | Antigravity and/or Gemini CLI accounts (suspended or terminated) | Antigravity access only |
+| Google account | not mentioned | explicitly unaffected |
+| Appeal | not mentioned | an appeal path for re-enablement |
+| Using agy's sign-in in other tools | banned | banned ((a)) |
+| Calling it from another agent | not said either way | allowed as a subagent |
+| Headless, ACP, extensions | not said either way | listed as allowed |
+| Raw model proxy, sharing entitlements | not mentioned | banned ((b), (c)) |
+
+According to the coverage, Google had already lifted a wave of suspensions on March 12, 2026, while keeping third-party tools signed in with Antigravity banned (the example given: signing OpenClaw in with Antigravity OAuth). This revision keeps that ban and, **for the first time, lists what is fine and what is not**.
+
+## Applying it, case by case
+
+| Use | Current terms | Basis |
+| --- | --- | --- |
+| Claude Code hands `agy -p` one job | allowed | section 6 (subagent, headless) |
+| An editor (such as Zed) uses agy over ACP | allowed | section 6 (ACP) |
+| Adding MCP servers, skills or hooks to agy | allowed | section 6 (extensions) |
+| Running `agy -p` in CI or on a schedule | not stated | headless is allowed; CI is not mentioned |
+| Signing another agent's tool in with agy's OAuth | banned | (a) |
+| Your own loop sending each inference step to agy | banned | (b) raw model proxy |
+| Running a modified agy | banned | (b) modification |
+| A family or team sharing one subscription | banned | (c) |
+| One person rotating several accounts | not stated | (c) is about sharing across people |
+| A company Google Workspace account | outside these terms | preamble: your administrator's terms apply |
+| Running agy on your own Gemini API key | setup documented on the plans page | pay as you go, not the personal-plan allowance |
+
+## Other sections that matter
+
+When you call agy automatically, more than section 6 applies.
+
+- **Preamble:** people using Gemini for business, Google Workspace or Google Cloud accounts are bound by their administrator's terms; these additional terms are for individuals. The plans page also says Workspace accounts get no Antigravity plan.
+- **Sections 1 and 2:** the Google Terms of Service, these additional terms and the Google Privacy Policy together form one agreement. General rules on suspension and termination live in the Google Terms of Service too.
+- **Section 3:** interactions (inputs, outputs, metadata, feedback) are recorded while the service runs. To delete them, ask support by email.
+- **Section 4:** what an AI agent does, whether it fits your use, the access to data and systems you grant it, and **judgment and supervision when it is used in production** are all your responsibility. Being allowed to call agy as a subagent does not change who answers for what it did.
+- **Section 5:** interactions are used to improve Google's research, products and machine learning, and people may review them; do not submit confidential information. You can opt out in settings, but even with telemetry off they are used to provide the service and keep it safe. When calling agy automatically, keep secrets and code that must not leave out of it.
+- **Section 7:** Google gives no warranty for AGY Skills (auxiliary files); supervising them in production is on you.
+- **Section 8:** choosing another company's or an open model as the main model adds that model's terms; for Anthropic's models, Anthropic's commercial terms.
+
+## What the terms do not say
+
+- **The revision date:** the page has none; the only way to know it changed is to reread it.
+- **The appeal procedure:** "an appeal path" and nothing about how or how long. According to the coverage, a Google moderator wrote on the forum that an appeal restores an account only once, and a repeat violation stays suspended.
+- **Where a subagent ends and a proxy begins:** "raw model proxy" is not defined.
+- **CI, schedules, or one person's several accounts:** neither is mentioned.
+- **Custom endpoints:** the plans page says you can configure Gemini-compatible endpoints, but not how that squares with section 6.
 
 ## Where we drew the line
 
@@ -91,13 +157,6 @@ The terms allow "calling it as a subagent" and ban "a raw model proxy", but do n
 When in doubt, ask whether agy is doing a job as agy, or is just a window for inference. If the latter, use a Gemini API key (pay as you go).
 
 The scripts we moved to Claude Code and Codex in November stay as they are. "The terms now allow it" alone is no reason to hurry back.
-
-## Things to watch
-
-- **Terms change.** This time it went from banned to allowed; it can go the other way. The terms page shows no revision date, so reread the text before relying on it heavily.
-- **Only one appeal.** A Google moderator wrote on the forum that each account gets a single remediation (as reported); a repeat violation stays suspended.
-- **You are responsible for what the agent does** (section 4). Being allowed to call agy as a subagent does not change who answers for what it did.
-- **Interactions are used to improve Google's products** (section 5), and even with telemetry off they are used to provide the service. Do not feed secrets or code that must not leave automatically.
 
 ## What we learned
 
