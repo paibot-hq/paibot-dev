@@ -1,5 +1,12 @@
 # PAIBOT.dev
 
+## Redirect cutover
+
+The Worker in this branch redirects existing URLs to `paibot.app` and keeps
+query strings. Before merging this branch, verify the matching article routes
+and sitemap in production. Workers Builds deploys the change when it reaches
+main. Run `node --test redirect.test.mjs` to check the mapping.
+
 技術記事のサイト。依存なしの初版(`../dev-legacy/`、更新停止)を Astro に移したもの。デザインとCSSは初版と同じで、記事をMarkdownで管理し、ページごとに静的HTMLを出力する。
 
 ## 起動・ビルド
