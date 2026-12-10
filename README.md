@@ -1,5 +1,37 @@
 # PAIBOT.dev
 
+## paibot.app への移転
+
+移転時は Cloudflare の Single Redirects で `paibot.dev` に来たリクエストを
+転送する。配信先と条件は [転送ルール](cloudflare/redirect-rules.json) に
+置いている。既知のURLは対応するURLへ301で転送し、クエリを引き継ぐ。
+最後のルールは、対応表にないURLを `paibot.app` の404ページへ302で送り、
+クエリは引き継がない。
+
+### 切り替え手順
+
+1. `paibot.app` の記事を公開し、日英の個別記事、一覧、検索索引、サイトマップが開くことを確認する。
+2. Cloudflare の `paibot.dev` ゾーンで Rules から Redirect Rules を開き、
+   JSONにある順に追加する。既存ルールを確認し、対象ホストのリクエストを
+   先に拾うルールがあれば位置を調整する。JSONの各要素は Rulesets API の
+   Single Redirects（`http_request_dynamic_redirect`）用のルール形式。
+   APIを使う場合も、既存のフェーズ全体の置き換えを避けてルールを追加する。
+3. 既存のWorkerが稼働している間に、旧記事URLの301とクエリ保持、
+   未登録URLの302を確認する。転送ルールを公開する場合は、
+   `node --test cloudflare/redirect-rules.test.mjs` で対象パスを再確認する。
+4. 旧WorkerのWorkers Builds連携を止め、`paibot.dev` のカスタムドメインの
+   割り当てを外す。ゾーンのルートに Cloudflare でプロキシする独立した
+   `A` レコード（`192.0.2.1`）を用意する。Workerが作ったDNSレコードと
+   併存できる場合は先に追加し、競合する場合は割り当てを外してから追加する。
+5. HTTPSで旧URLを再度確認する。転送だけで動くことを確かめてから旧Workerを削除する。
+
+このPRのマージで公開されるのは移転手順と設定ファイル。Redirect Rules と
+DNSの切り替えは Cloudflare のゾーン側で行う。
+
+[Cloudflareの転送専用ドメイン設定](https://developers.cloudflare.com/fundamentals/manage-domains/redirect-domain/) · [Single Redirects の設定](https://developers.cloudflare.com/rules/url-forwarding/single-redirects/create-dashboard/)
+
+## 移転前の構成
+
 技術記事のサイト。依存なしの初版(`../dev-legacy/`、更新停止)を Astro に移したもの。デザインとCSSは初版と同じで、記事をMarkdownで管理し、ページごとに静的HTMLを出力する。
 
 ## 起動・ビルド

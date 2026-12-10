@@ -1,0 +1,137 @@
+[
+  {
+    "ref": "legacy_root",
+    "description": "Old home",
+    "expression": "(http.host eq \"paibot.dev\") and (http.request.method in {\"GET\" \"HEAD\"}) and (http.request.uri.path in {\"/\"})",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "value": "https://paibot.app/articles"
+        },
+        "status_code": 301,
+        "preserve_query_string": true
+      }
+    }
+  },
+  {
+    "ref": "legacy_locale_root",
+    "description": "Language home",
+    "expression": "(http.host eq \"paibot.dev\") and (http.request.method in {\"GET\" \"HEAD\"}) and (http.request.uri.path in {\"/en\" \"/en/\" \"/ja\" \"/ja/\"})",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "expression": "concat(\"https://paibot.app\", substring(http.request.uri.path, 0, 3), \"/articles/\")"
+        },
+        "status_code": 301,
+        "preserve_query_string": true
+      }
+    }
+  },
+  {
+    "ref": "legacy_tools",
+    "description": "Tools directory",
+    "expression": "(http.host eq \"paibot.dev\") and (http.request.method in {\"GET\" \"HEAD\"}) and (http.request.uri.path in {\"/en/tools\" \"/en/tools/\" \"/ja/tools\" \"/ja/tools/\"})",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "expression": "concat(\"https://paibot.app\", substring(http.request.uri.path, 0, 3), \"/tools\")"
+        },
+        "status_code": 301,
+        "preserve_query_string": true
+      }
+    }
+  },
+  {
+    "ref": "legacy_search",
+    "description": "Article search index",
+    "expression": "(http.host eq \"paibot.dev\") and (http.request.method in {\"GET\" \"HEAD\"}) and (http.request.uri.path in {\"/en/search.json\" \"/ja/search.json\"})",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "expression": "concat(\"https://paibot.app\", substring(http.request.uri.path, 0, 3), \"/articles/search.json\")"
+        },
+        "status_code": 301,
+        "preserve_query_string": true
+      }
+    }
+  },
+  {
+    "ref": "legacy_article_sections",
+    "description": "Article sections and categories",
+    "expression": "(http.host eq \"paibot.dev\") and (http.request.method in {\"GET\" \"HEAD\"}) and (http.request.uri.path in {\"/en/about\" \"/en/about/\" \"/en/category/ai\" \"/en/category/ai/\" \"/en/category/backend\" \"/en/category/backend/\" \"/en/category/cs\" \"/en/category/cs/\" \"/en/category/frontend\" \"/en/category/frontend/\" \"/en/category/infra\" \"/en/category/infra/\" \"/en/category/practice\" \"/en/category/practice/\" \"/en/guides\" \"/en/guides/\" \"/en/saved\" \"/en/saved/\" \"/ja/about\" \"/ja/about/\" \"/ja/category/ai\" \"/ja/category/ai/\" \"/ja/category/backend\" \"/ja/category/backend/\" \"/ja/category/cs\" \"/ja/category/cs/\" \"/ja/category/frontend\" \"/ja/category/frontend/\" \"/ja/category/infra\" \"/ja/category/infra/\" \"/ja/category/practice\" \"/ja/category/practice/\" \"/ja/guides\" \"/ja/guides/\" \"/ja/saved\" \"/ja/saved/\"})",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "expression": "concat(\"https://paibot.app\", substring(http.request.uri.path, 0, 3), \"/articles/\", trim_end(substring(http.request.uri.path, 4), \"/\"), \"/\")"
+        },
+        "status_code": 301,
+        "preserve_query_string": true
+      }
+    }
+  },
+  {
+    "ref": "legacy_article_pages_assets",
+    "description": "Published articles and static files",
+    "expression": "(http.host eq \"paibot.dev\") and (http.request.method in {\"GET\" \"HEAD\"}) and (http.request.uri.path in {\"/ads.txt\" \"/en/articles/\" \"/en/articles/agy-from-other-agents/\" \"/en/articles/ai-agent-production-line/\" \"/en/articles/aws-intro/\" \"/en/articles/claude-code-claude-md/\" \"/en/articles/claude-code-permissions/\" \"/en/articles/claude-code-start/\" \"/en/articles/claude-code-workflows/\" \"/en/articles/cloudflare-bill-ai-crawlers/\" \"/en/articles/colab-llm/\" \"/en/articles/deep-learning-intro/\" \"/en/articles/engineer-mental-health/\" \"/en/articles/git-worktree/\" \"/en/articles/llm-how-it-works/\" \"/en/articles/llm-models/\" \"/en/articles/local-llm-rag-production/\" \"/en/articles/local-llm-rag/\" \"/en/articles/local-llm-serving/\" \"/en/articles/local-llm/\" \"/en/articles/postgres-union-all-in/\" \"/en/articles/protect-env-files/\" \"/en/articles/sagasu/\" \"/en/articles/startup-stack/\" \"/en/articles/string-length/\" \"/en/articles/transformer-inside/\" \"/en/articles/workers-deploy-stuck/\" \"/en/articles/workers-own-postgres/\" \"/icon.svg\" \"/images/articles/agy-from-other-agents.jpg\" \"/images/articles/ai-agent-production-line.jpg\" \"/images/articles/aws-intro.jpg\" \"/images/articles/claude-code-claude-md.jpg\" \"/images/articles/claude-code-permissions.jpg\" \"/images/articles/claude-code-start.jpg\" \"/images/articles/claude-code-workflows.jpg\" \"/images/articles/cloudflare-bill-ai-crawlers.jpg\" \"/images/articles/colab-llm.jpg\" \"/images/articles/deep-learning-intro.jpg\" \"/images/articles/engineer-mental-health.jpg\" \"/images/articles/git-worktree.jpg\" \"/images/articles/llm-how-it-works.jpg\" \"/images/articles/llm-models.jpg\" \"/images/articles/local-llm-rag-production.jpg\" \"/images/articles/local-llm-rag.jpg\" \"/images/articles/local-llm-serving.jpg\" \"/images/articles/local-llm.jpg\" \"/images/articles/postgres-union-all-in.jpg\" \"/images/articles/protect-env-files.jpg\" \"/images/articles/sagasu.jpg\" \"/images/articles/startup-stack.jpg\" \"/images/articles/string-length.jpg\" \"/images/articles/transformer-inside.jpg\" \"/images/articles/workers-deploy-stuck.jpg\" \"/images/articles/workers-own-postgres.jpg\" \"/ja/articles/\" \"/ja/articles/agy-from-other-agents/\" \"/ja/articles/ai-agent-production-line/\" \"/ja/articles/aws-intro/\" \"/ja/articles/claude-code-claude-md/\" \"/ja/articles/claude-code-permissions/\" \"/ja/articles/claude-code-start/\" \"/ja/articles/claude-code-workflows/\" \"/ja/articles/cloudflare-bill-ai-crawlers/\" \"/ja/articles/colab-llm/\" \"/ja/articles/deep-learning-intro/\" \"/ja/articles/engineer-mental-health/\" \"/ja/articles/git-worktree/\" \"/ja/articles/llm-how-it-works/\" \"/ja/articles/llm-models/\" \"/ja/articles/local-llm-rag-production/\" \"/ja/articles/local-llm-rag/\" \"/ja/articles/local-llm-serving/\" \"/ja/articles/local-llm/\" \"/ja/articles/postgres-union-all-in/\" \"/ja/articles/protect-env-files/\" \"/ja/articles/sagasu/\" \"/ja/articles/startup-stack/\" \"/ja/articles/string-length/\" \"/ja/articles/transformer-inside/\" \"/ja/articles/workers-deploy-stuck/\" \"/ja/articles/workers-own-postgres/\" \"/robots.txt\"})",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "expression": "concat(\"https://paibot.app\", http.request.uri.path)"
+        },
+        "status_code": 301,
+        "preserve_query_string": true
+      }
+    }
+  },
+  {
+    "ref": "legacy_article_slash",
+    "description": "Article URLs without a trailing slash",
+    "expression": "(http.host eq \"paibot.dev\") and (http.request.method in {\"GET\" \"HEAD\"}) and (http.request.uri.path in {\"/en/articles\" \"/en/articles/agy-from-other-agents\" \"/en/articles/ai-agent-production-line\" \"/en/articles/aws-intro\" \"/en/articles/claude-code-claude-md\" \"/en/articles/claude-code-permissions\" \"/en/articles/claude-code-start\" \"/en/articles/claude-code-workflows\" \"/en/articles/cloudflare-bill-ai-crawlers\" \"/en/articles/colab-llm\" \"/en/articles/deep-learning-intro\" \"/en/articles/engineer-mental-health\" \"/en/articles/git-worktree\" \"/en/articles/llm-how-it-works\" \"/en/articles/llm-models\" \"/en/articles/local-llm\" \"/en/articles/local-llm-rag\" \"/en/articles/local-llm-rag-production\" \"/en/articles/local-llm-serving\" \"/en/articles/postgres-union-all-in\" \"/en/articles/protect-env-files\" \"/en/articles/sagasu\" \"/en/articles/startup-stack\" \"/en/articles/string-length\" \"/en/articles/transformer-inside\" \"/en/articles/workers-deploy-stuck\" \"/en/articles/workers-own-postgres\" \"/ja/articles\" \"/ja/articles/agy-from-other-agents\" \"/ja/articles/ai-agent-production-line\" \"/ja/articles/aws-intro\" \"/ja/articles/claude-code-claude-md\" \"/ja/articles/claude-code-permissions\" \"/ja/articles/claude-code-start\" \"/ja/articles/claude-code-workflows\" \"/ja/articles/cloudflare-bill-ai-crawlers\" \"/ja/articles/colab-llm\" \"/ja/articles/deep-learning-intro\" \"/ja/articles/engineer-mental-health\" \"/ja/articles/git-worktree\" \"/ja/articles/llm-how-it-works\" \"/ja/articles/llm-models\" \"/ja/articles/local-llm\" \"/ja/articles/local-llm-rag\" \"/ja/articles/local-llm-rag-production\" \"/ja/articles/local-llm-serving\" \"/ja/articles/postgres-union-all-in\" \"/ja/articles/protect-env-files\" \"/ja/articles/sagasu\" \"/ja/articles/startup-stack\" \"/ja/articles/string-length\" \"/ja/articles/transformer-inside\" \"/ja/articles/workers-deploy-stuck\" \"/ja/articles/workers-own-postgres\"})",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "expression": "concat(\"https://paibot.app\", http.request.uri.path, \"/\")"
+        },
+        "status_code": 301,
+        "preserve_query_string": true
+      }
+    }
+  },
+  {
+    "ref": "legacy_sitemaps",
+    "description": "Astro sitemaps",
+    "expression": "(http.host eq \"paibot.dev\") and (http.request.method in {\"GET\" \"HEAD\"}) and (http.request.uri.path in {\"/sitemap-0.xml\" \"/sitemap-index.xml\" \"/sitemap.xml\"})",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "value": "https://paibot.app/sitemap.xml"
+        },
+        "status_code": 301,
+        "preserve_query_string": true
+      }
+    }
+  },
+  {
+    "ref": "legacy_unmatched",
+    "description": "Unmatched legacy URLs",
+    "expression": "(http.host eq \"paibot.dev\")",
+    "action": "redirect",
+    "action_parameters": {
+      "from_value": {
+        "target_url": {
+          "value": "https://paibot.app/ja/404"
+        },
+        "status_code": 302,
+        "preserve_query_string": false
+      }
+    }
+  }
+]
